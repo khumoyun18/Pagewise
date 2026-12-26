@@ -1,0 +1,114 @@
+.workspace {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.examPicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+.examPicker label {
+  color: var(--muted);
+  font-size: 13px;
+}
+.examPicker select {
+  margin-left: 8px;
+  color: var(--ink);
+  background: var(--panel);
+  font-weight: 800;
+}
+.hero {
+  margin-top: 14px;
+}
+.hero h1 {
+  max-width: 70%;
+  font-size: clamp(26px, 3vw, 40px);
+}
+.heroIELTS,
+.heroSAT {
+  background-image: linear-gradient(115deg, #deecff, #cdeaff 70%, #b5d6fa);
+}
+.examCards {
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+}
+.card > strong {
+  font-size: 22px;
+}
+.card > small {
+  color: var(--muted);
+}
+.RW {
+  --tone: #269a85;
+}
+.Math {
+  --tone: #8856c9;
+}
+.scoreChart svg {
+  width: 100%;
+  display: block;
+}
+.dateNav {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-top: 16px;
+}
+.dateNav button {
+  font-size: 22px;
+  padding: 4px 12px;
+}
+.task > input[type='checkbox'] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--blue);
+}
+.setup .preview p {
+  margin: 8px 0;
+}
+.actions select {
+  padding: 6px;
+}
+.examPicker + .title {
+  margin-top: 18px;
+}
+@media (max-width: 850px) {
+  nav {
+    gap: 8px;
+  }
+  .bar {
+    column-gap: 8px;
+  }
+  .hero h1 {
+    max-width: 100%;
+  }
+}
+@media (max-width: 720px) {
+  .hero p {
+    max-width: 80%;
+  }
+  .hero h1 {
+    max-width: 90%;
+  }
+  .examPicker {
+    margin-top: 12px;
+  }
+  .examCards .card {
+    flex-basis: 175px;
+  }
+  .bar nav button {
+    font-size: 12px;
+  }
+  .bar nav {
+    gap: 3px;
+  }
+  .planSummary h2 {
+    font-size: 24px;
+  }
+  .title {
+    gap: 10px;
+  }
+}
+.brand .pagewiseLogo { display: block; width: 148px; height: auto; margin: 0; }

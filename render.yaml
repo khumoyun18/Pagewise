@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: exam-progress
+    runtime: node
+    plan: starter
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    disk:
+      name: exam-progress-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: '24'
+      - key: DATABASE_PATH
+        value: /var/data/progress.sqlite

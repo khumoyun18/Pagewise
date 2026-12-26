@@ -1,0 +1,448 @@
+@media (max-width: 850px) {
+  nav {
+    gap: 10px;
+  }
+}
+@media (max-width: 440px) {
+  nav button {
+    font-size: 12px;
+    gap: 4px;
+  }
+  nav button svg {
+    width: 14px;
+  }
+}
+@media (max-width: 365px) {
+  nav button svg {
+    display: none;
+  }
+}
+.planLink {
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  width: 100%;
+  justify-content: start;
+  margin-top: 18px;
+  padding: 12px 18px;
+  gap: 12px;
+}
+.planLink > svg {
+  margin-left: auto;
+  color: var(--blue);
+}
+.planLink > span:not(.planIcon) {
+  color: var(--muted);
+  font-size: 13px;
+}
+.planIcon {
+  display: grid;
+  place-items: center;
+  background: var(--soft);
+  color: var(--blue);
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+.planGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(325px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.planGrid p,
+.planGrid small,
+.dayTitle span {
+  color: var(--muted);
+  font-size: 13px;
+}
+.planGrid small {
+  font-size: 12px;
+  display: block;
+}
+.planGrid h2,
+.taskHeading span,
+.planSummary span {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.planGrid h2 svg {
+  color: var(--blue);
+}
+.planGrid h3 {
+  margin: 0;
+  font-size: 15px;
+}
+.setup p {
+  margin: 9px 0 24px;
+}
+.setup form {
+  gap: 20px;
+}
+.formPair {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.choices {
+  display: flex;
+  gap: 10px;
+}
+.choices button {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 16px;
+  color: var(--muted);
+}
+.preview > strong {
+  display: block;
+  font-size: 25px;
+  letter-spacing: -0.8px;
+  margin: 20px 0 0;
+  color: var(--blue);
+}
+.preview p {
+  margin-top: 4px;
+}
+.preview h3 {
+  padding: 16px 0 4px;
+  border-top: 1px solid var(--line);
+}
+.previewItem,
+.skillProgress {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 0;
+  text-align: left;
+}
+.previewItem b,
+.skillProgress b {
+  margin-left: auto;
+  font-size: 13px;
+}
+.planSummary {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 36px;
+  align-items: center;
+  margin: 0 0 20px;
+  padding: 24px 30px;
+  color: white;
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at 10% 140%, #6088ff 0, transparent 56%),
+    linear-gradient(110deg, #234bd7, #386bff);
+}
+.planSummary h2 {
+  font-size: 30px;
+  letter-spacing: -1px;
+  margin: 5px 0;
+}
+.planSummary strong {
+  font-size: 23px;
+}
+.planSummary span {
+  color: #e7f1ff;
+  font-size: 13px;
+}
+.planGrid progress,
+.planSummary progress {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 7px;
+  border: none;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--line);
+  color: var(--tone);
+}
+.planSummary progress {
+  height: 10px;
+  margin: 10px 0 13px;
+  background: #ffffff38;
+  color: white;
+}
+progress::-webkit-progress-bar {
+  background: transparent;
+}
+progress::-webkit-progress-value {
+  background: currentColor;
+  border-radius: 20px;
+}
+progress::-moz-progress-bar {
+  background: currentColor;
+  border-radius: 20px;
+}
+.planAside {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.skillProgress {
+  width: 100%;
+}
+.skillProgress:first-of-type {
+  margin-top: 12px;
+}
+.skillProgress > span:last-child {
+  flex: 1;
+}
+.skillProgress progress {
+  margin-top: 7px;
+}
+.planScores p {
+  margin: 14px 0;
+}
+.planScores .between {
+  margin-top: 14px;
+  font-size: 13px;
+}
+.planScores strong {
+  font-size: 17px;
+  color: var(--blue);
+}
+.planScores small {
+  margin-top: 16px;
+}
+.removePlan {
+  color: var(--muted);
+}
+.agenda .row {
+  gap: 3px;
+}
+.agenda .plain {
+  height: 34px;
+  width: 34px;
+}
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  padding: 20px 0;
+}
+.week button {
+  display: grid;
+  gap: 3px;
+  padding: 10px 1px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  min-width: 0;
+}
+.week b {
+  font-size: 14px;
+  white-space: nowrap;
+}
+.week span {
+  font-size: 11px;
+}
+.week button:hover,
+.week [aria-pressed='true'],
+.choices [aria-pressed='true'] {
+  color: var(--blue);
+  background: var(--soft);
+  border-color: var(--blue);
+}
+.dayTitle {
+  margin: 6px 0 16px;
+}
+.task {
+  display: flex;
+  gap: 15px;
+  align-items: flex-start;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  margin-top: 12px;
+}
+.task.done {
+  background: color-mix(in srgb, #14bb86 5%, var(--panel));
+  border-color: color-mix(in srgb, #14bb86 32%, var(--line));
+}
+.task.missed {
+  background: color-mix(in srgb, #f4737c 5%, var(--panel));
+}
+.checkTask {
+  height: 22px;
+  width: 22px;
+  border: 2px solid var(--line);
+  border-radius: 7px;
+  flex-shrink: 0;
+}
+.checkTask:hover {
+  border-color: var(--blue);
+}
+.done .checkTask {
+  background: #069e74;
+  border-color: #069e74;
+  color: white;
+}
+.taskHeading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.taskHeading b {
+  font-size: 16px;
+}
+.taskHeading span {
+  font-size: 12px;
+  color: var(--muted);
+  gap: 4px;
+}
+.taskBody {
+  flex: 1;
+}
+.task p {
+  margin: 5px 0 13px;
+}
+.taskButtons {
+  display: flex;
+  gap: 8px 20px;
+  flex-wrap: wrap;
+}
+.taskButtons button {
+  font-size: 13px;
+  min-height: 28px;
+}
+.taskButtons button:last-child {
+  color: var(--muted);
+  font-size: 12px;
+}
+.taskButtons button[aria-pressed='true'] {
+  color: #cf4959;
+}
+.dark .taskButtons button[aria-pressed='true'] {
+  color: #ff9ca8;
+}
+.late {
+  margin-top: 18px;
+}
+@media (max-width: 950px) {
+  .planGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .planAside {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+  .planSummary {
+    gap: 18px;
+  }
+}
+@media (max-width: 620px) {
+  .planSummary {
+    grid-template-columns: 1fr;
+    padding: 20px;
+    gap: 14px;
+  }
+  .planSummary h2 {
+    font-size: 25px;
+  }
+  .planSummary span {
+    font-size: 12px;
+  }
+  .planSummary strong {
+    font-size: 19px;
+  }
+  .planSummary progress {
+    margin: 5px 0 8px;
+  }
+  .planGrid h2 {
+    font-size: 16px;
+  }
+  .planAside {
+    grid-template-columns: 1fr;
+  }
+  .planGrid .agenda {
+    padding: 14px;
+  }
+  .week {
+    gap: 4px;
+    padding: 14px 0;
+  }
+  .week small,
+  .week span {
+    font-size: 10px;
+  }
+  .week b {
+    font-size: 11px;
+  }
+  .week button {
+    border-radius: 8px;
+  }
+  .task {
+    padding: 14px 10px;
+    gap: 10px;
+  }
+  .task > .icon {
+    display: none;
+  }
+  .taskButtons {
+    column-gap: 12px;
+  }
+  .taskButtons button {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .dayTitle {
+    flex-wrap: wrap;
+    margin: 4px 0;
+  }
+  .dayTitle h3 {
+    font-size: 14px;
+  }
+  .dayTitle span {
+    font-size: 11px;
+  }
+  .planLink {
+    font-size: 13px;
+    padding: 10px;
+    gap: 7px;
+  }
+  .planLink > span:not(.planIcon) {
+    font-size: 11px;
+  }
+  .agenda .plain {
+    width: 27px;
+  }
+  .choices {
+    gap: 5px;
+  }
+  .choices button {
+    font-size: 12px;
+    padding: 8px 0;
+    flex: 1;
+  }
+  .formPair {
+    gap: 10px;
+  }
+  .formPair input {
+    font-size: 13px;
+    padding: 10px 6px;
+  }
+}
+@media (max-width: 400px) {
+  .week b {
+    font-size: 10px;
+  }
+  .week small {
+    font-size: 9px;
+  }
+  .week {
+    gap: 3px;
+  }
+  .formPair {
+    grid-template-columns: 1fr;
+  }
+  .planLink .planIcon {
+    display: none;
+  }
+  .planGrid .agenda {
+    padding: 10px;
+  }
+}
