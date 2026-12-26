@@ -1,0 +1,10 @@
+.git/
+.github/
+.qa/
+data/
+docs/
+dist/
+node_modules/
+.env*
+*.sqlite*
+tcf-results*.json
