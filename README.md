@@ -1,42 +1,37 @@
 # Pagewise
 
-TCF, DELF, IELTS va SAT uchun uch tildagi tayyorgarlik kundaligi. Imtihonni tanlang, natijalarni kiriting va imtihon sanasigacha mashg‘ulot rejasini tuzing. Har bir imtihonning tarixi va rejasi saqlanadi.
+[English](#english) · [Français](#français)
 
-## Ishga tushirish
+## English
 
-Node.js 24 ishlating.
+Pagewise is a study planner for TCF, DELF, IELTS and SAT. Set an exam date, plan daily practice, record scores by section and track completed sessions. Each exam has its own plan and history. You can export a JSON backup and import it later.
 
-```sh
-npm ci
-npm run dev
-```
+The React interface uses Vite. A Node.js API stores progress in SQLite and checks revision numbers to avoid overwriting edits made in another tab.
 
-Vite va API bir manzilda ishlaydi. Ishlab chiqarish rejimida saytni yig‘ib, Node serverini ishga tushiring.
+### Run locally
 
-```sh
-npm run build
-npm start
-```
+Use Node.js 24. Run `npm ci` to install dependencies, then `npm run dev` to start the interface and API together. Run `npm test` for the tests. For production, run `npm run build` followed by `npm start`.
 
-Standart port 3000. Server `PORT` va `DATABASE_PATH` muhit o‘zgaruvchilarini qabul qiladi. Mahalliy baza fayli `data/progress.sqlite`. Testlarni `npm test` bilan bajaring.
+The server defaults to port 3000 and stores its database at `data/progress.sqlite`. Set `PORT` and `DATABASE_PATH` to override these values. Use persistent storage for the database. The included Render Blueprint provisions a paid service with a 1 GB persistent disk.
 
-## Saqlash
+### Reading scores
 
-`GET /api/workspace` sessiya uchun ma’lumotlarni qaytaradi. `PUT /api/workspace` ma’lumotlar va versiya raqamini qabul qiladi. Ball va vazifa holati bitta operatsiyada saqlanadi. Ikki oynada bir vaqtda tahrir qilinsa, server eskirgan versiyaga 409 qaytaradi.
+TCF sections use a 699-point or 20-point scale. DELF totals four sections out of 100, IELTS rounds the average of four bands, and SAT combines two sections out of 1600. Raw practice results are displayed as percentages. Overall estimates use the latest scaled score for each section.
 
-Brauzerda sessiyani ochish uchun HttpOnly cookie saqlanadi. Shu brauzer va manzil orqali qayta kirganda server bazadagi yozuvlarni yuklaydi. Boshqa qurilmaga o‘tish yoki cookie fayllarini tozalashdan oldin **Ma’lumotlar** bo‘limidan JSON nusxasini oling. Eski manzilda avvalgi TCF yozuvlari ilk kirishda APIga ko‘chiriladi. Eski JSON nusxasini ham import qilish mumkin.
+## Français
 
-## Reja va hisob
+Pagewise est un carnet de préparation au TCF, au DELF, à l’IELTS et au SAT. Choisissez une date d’examen, planifiez vos séances, notez vos résultats par épreuve et cochez les séances terminées. Chaque examen conserve son propre planning et son historique. Vous pouvez exporter une sauvegarde au format JSON, puis la réimporter.
 
-Rejada imtihonning mahalliy sanasi va soati, vaqt mintaqasi, kunlik boshlanish soati hamda mashg‘ulot davomiyligi saqlanadi. Reja bugundan imtihon arafasigacha tuziladi. Eski rejaga soat kiritilmagan bo‘lsa, ko‘chirishda imtihon uchun 09:00 va tayyorgarlik uchun 18:00 qabul qilinadi.
+L’interface React utilise Vite. Une API Node.js enregistre les données dans SQLite et vérifie les numéros de révision pour éviter qu’une modification écrase celle d’un autre onglet.
 
-TCF bo‘limlarida 699 yoki 20 ballik shkala qo‘llanadi. DELF uchun to‘rt bo‘lim bo‘yicha jami 100 ball, IELTS uchun to‘rt bandning yaxlitlangan o‘rtachasi, SAT uchun ikki bo‘lim bo‘yicha jami 1600 ball ko‘rsatiladi. Umumiy taxmin har bir bo‘limning so‘nggi shkala bo‘yicha kiritilgan natijasidan hisoblanadi. To‘g‘ri javoblar asosidagi mashqlar foizda ko‘rsatiladi.
+### Lancer le projet
 
-- [TCF nomzodlar qo‘llanmasi](https://www.france-education-international.fr/document/manuel-candidat-tcf-en)
-- [DELF baholash mezonlari](https://www.france-education-international.fr/en/diplome/delf-tout-public/niveau-b2)
-- [IELTS baholash](https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail)
-- [SAT baholash](https://satsuite.collegeboard.org/scores/what-scores-mean)
+Utilisez Node.js 24. Installez les dépendances avec `npm ci`, puis lancez l’interface et l’API avec `npm run dev`. Exécutez les tests avec `npm test`. En production, lancez `npm run build`, puis `npm start`.
 
-## Render’da chiqarish
+Par défaut, le serveur écoute sur le port 3000 et utilise la base `data/progress.sqlite`. Les variables `PORT` et `DATABASE_PATH` permettent de modifier ces valeurs. Prévoyez un stockage persistant pour la base. La configuration Render fournie crée un service payant avec un disque persistant de 1 Go.
 
-GitHub repozitoriysini Render’da Blueprint sifatida oching. `render.yaml` Node web-servis va SQLite uchun 1 GB doimiy diskni belgilaydi. Xizmat pulli. Baza `/var/data/progress.sqlite` manzilida saqlanadi. Disk biriktirilgan servisda qayta deploy qilinganda ma’lumotlar saqlanadi. [Render doimiy disklari](https://render.com/docs/disks)
+### Lire les résultats
+
+Les épreuves du TCF sont notées sur 699 ou sur 20. Le DELF totalise quatre épreuves sur 100, l’IELTS arrondit la moyenne de quatre notes et le SAT combine deux sections sur 1600. Les exercices comptabilisés en bonnes réponses sont affichés en pourcentage. L’estimation globale utilise la dernière note de chaque épreuve sur son barème.
+
+[TCF](https://www.france-education-international.fr/document/manuel-candidat-tcf-en) · [DELF](https://www.france-education-international.fr/en/diplome/delf-tout-public/niveau-b2) · [IELTS](https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail) · [SAT](https://satsuite.collegeboard.org/scores/what-scores-mean)
