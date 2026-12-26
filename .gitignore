@@ -12,3 +12,5 @@ coverage/
 Thumbs.db
 tcf-results*.json
 data/
+.vercel
+.env*
